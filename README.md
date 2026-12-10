@@ -5,8 +5,8 @@ Final Project Embedded System – Self-Balancing Robot.
 ## Anggota Kelompok
 | Nama | NRP | Peran |
 |------|-----|-------|
-| FauziRam77 | - | - |
-| ... | ... | ... |
+| Fauzian Ramadhan | 5024241080 | ... |
+|  | ... | ... |
 
 ## 1. Pendahuluan
 Latar belakang, tujuan, dan ruang lingkup proyek.
