@@ -7,6 +7,7 @@ Final Project Embedded System – Self-Balancing Robot.
 |------|-----|-------|
 | Fauzian Ramadhan | 5024241080 | ... |
 | Arini Yanua Sari | 5024241015 | ... |
+| Azfarafi Gustiar Jati| 5024241037| ... |
 
 ## 1. Pendahuluan
 Latar belakang, tujuan, dan ruang lingkup proyek.
