@@ -47,12 +47,50 @@ Untuk menjaga bodi tetap tegak, sistem tertanam (*embedded system*) harus mampu 
 
 ## 3. Desain Sistem
 ### Blok Diagram
-![Blok Diagram](assets/blok_diagram.png)
-### Skematik Rangkaian
-![Skematik](assets/skematik.png)
+![Blok Diagram](assets/diagram%20block%20.png)
+### Skematik Rangkaian  
+![Skematik Rangkaian](assets/skematik%20robot.jpeg)
 
 ## 4. Metodologi
-Complementary filter (α = 0.98) untuk estimasi sudut, kontrol PID untuk keseimbangan.
+Pengembangan sistem kendali keseimbangan pada *two-wheeled self-balancing robot* ini dibagi menjadi tiga tahapan utama: estimasi sudut kemiringan, perhitungan kendali PID, serta proses *tuning* parameter secara nirkabel dengan metode *trial and error*.
+
+### 4.1. Estimasi Sudut Kemiringan (*Sensor Fusion*)
+Sensor IMU MPU6050 membaca data percepatan linear dari akselerometer dan kecepatan sudut dari giroskop melalui komunikasi I2C. Masing-masing sensor memiliki keterbatasan: akselerometer sensitif terhadap getaran mekanik motor, sedangkan giroskop rentan mengalami pergeseran nilai (*drift*) seiring waktu. 
+
+Untuk memperoleh pembacaan sudut yang stabil dan responsif, kedua data digabungkan menggunakan **Complementary Filter** ($\alpha = 0,98$):
+
+$$\theta_t = \alpha \cdot (\theta_{t-1} + \omega_t \cdot \Delta t) + (1 - \alpha) \cdot \theta_{\text{accel}}$$
+
+* $\theta_t$: estimasi sudut kemiringan saat ini (derajat)
+* $\omega_t$: kecepatan sudut dari giroskop (derajat/detik)
+* $\theta_{\text{accel}}$: sudut kemiringan absolut dari akselerometer (derajat)
+* $\Delta t$: selang waktu pembacaan antar-iterasi (*loop time*)
+
+### 4.2. Algoritma Kendali Keseimbangan (PID)
+Sudut hasil estimasi ($\theta_t$) dibandingkan dengan sudut tegak acuan (*setpoint* / titik seimbang) untuk menghasilkan nilai galat (*error*):
+
+$$e(t) = \theta_t - \theta_{\text{setpoint}}$$
+
+Nilai *error* tersebut diproses oleh kendali **PID (*Proportional-Integral-Derivative*)** untuk menentukan besar sinyal kendali $u(t)$:
+
+$$u(t) = K_p \cdot e(t) + K_i \int e(t)\,dt + K_d \frac{de(t)}{dt}$$
+
+* **Proportional ($K_p$):** Memberikan gaya dorong motor secara proporsional terhadap besar kemiringan robot agar segera kembali ke posisi tegak.
+* **Integral ($K_i$):** Mengoreksi penyimpangan sudut kecil yang menetap (*steady-state error*) akibat distribusi beban sasis yang tidak sepenuhnya simetris.
+* **Derivative ($K_d$):** Meredam laju perubahan sudut agar robot tidak kebablasan (*overshoot*) maupun berosilasi maju-mundur secara berlebihan saat melewati titik tegak.
+
+Hasil keluaran $u(t)$ kemudian dipetakan ke sinyal **PWM** dan arah putaran (`IN1`–`IN4`) pada driver motor L298N, dilengkapi batasan *deadzone* serta ambang kecepatan minimum dan maksimum agar respons motor DC gearbox tetap terkendali.
+
+### 4.3. Metode *Tuning* PID (*Trial and Error* via Bluetooth)
+Proses pencarian parameter keseimbangan dilakukan secara langsung (*real-time*) menggunakan metode ***trial and error*** melalui aplikasi **Bluefruit Connect (BLE UART)** di *smartphone*. Pendekatan nirkabel ini dipilih agar nilai parameter dapat diubah seketika saat robot diuji di lantai tanpa perlu berulang kali menyambungkan kabel USB dan melakukan *upload* ulang program ke ESP32.
+
+Tahapan *trial and error* yang diterapkan meliputi:
+1. **Kalibrasi Titik Nol (*Setpoint*):** Menentukan sudut tegak alami robot dan menyimpannya sebagai acuan awal keseimbangan, disertai verifikasi arah putaran roda agar selalu mendorong mengikuti arah jatuh.
+2. **Penentuan Batas Respons Motor:** Mengatur *deadzone* serta batas kecepatan minimum dan maksimum PWM agar motor mampu merespons kemiringan kecil tanpa menyentak kasar atau melempar bodi ke sisi berlawanan.
+3. **Penyetelan $K_p$ (*Proportional*):** Dengan nilai $K_i = 0$ dan $K_d = 0$, nilai $K_p$ dinaikkan secara bertahap lewat perintah Bluetooth hingga robot mampu merespons kemiringan dan mulai berayun di sekitar titik tegak.
+4. **Penambahan Peredam $K_d$ (*Derivative*):** Nilai $K_d$ dinaikkan sedikit demi sedikit untuk mengerem ayunan berlebih hingga gerakan lebih tenang, dan diturunkan kembali apabila muncul getaran frekuensi tinggi pada motor gearbox.
+5. **Penyesuaian $K_i$ (*Integral*) & *Fine-Tuning* Titik Seimbang:** Nilai $K_i$ (serta peredam kecepatan/koreksi tipis *setpoint*) disesuaikan untuk mengurangi kecenderungan robot meluncur ke satu arah.
+6. **Penyimpanan Parameter:** Setiap kombinasi parameter yang menghasilkan respons keseimbangan terbaik disimpan ke memori internal ESP32 (`Preferences`) melalui perintah `save` agar tetap tersimpan saat daya dimatikan.
 
 ## 5. Implementasi
 Kode utama: [`src/main.ino`](src/main.ino)
