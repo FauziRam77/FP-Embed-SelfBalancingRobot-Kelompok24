@@ -141,7 +141,8 @@ Penyetelan parameter dilakukan secara langsung (*real-time*) melalui aplikasi **
 ### a. Grafik Serial Plotter (Raw vs Filtered & Respon Osilasi)
 *(Unggah tangkapan layar Serial Plotter ke folder `assets/` lalu sesuaikan nama filenya di bawah ini)*
 
-![Grafik Serial Plotter](assets/serial_plotter.png)
+![Grafik Serial Plotter](assets/serial%20plotter.jpeg)
+
 
 > **Analisis Singkat Grafik:** Sinyal *raw* akselerometer memperlihatkan fluktuasi tajam akibat getaran motor DC, sedangkan keluaran *filtered* menghasilkan kurva sudut yang jauh lebih mulus tanpa *lag* berlebih sehingga dapat diolah oleh kontroler PID untuk menjaga keseimbangan.
 
