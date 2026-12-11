@@ -183,4 +183,4 @@ Penyetelan parameter dilakukan secara langsung (*real-time*) melalui aplikasi **
 * Melalui proses *tuning* parameter PID secara mandiri (*trial and error* via Bluetooth Bluefruit Connect), robot sudah menunjukkan respons koreksi keseimbangan yang baik pada kemiringan kecil, meskipun keseimbangan penuh (*fully self-balancing*) secara konstan masih dipengaruhi oleh keterbatasan fisik sasis pendek, pusat massa yang rendah, serta celah gigi (*backlash*) pada motor gearbox TT.
 
 ### Video Demonstrasi
-* **Tautan Video Uji Coba Robot:** [Tonton Video Demo di Sini](https://link-video-demo-kamu.com) *(ganti dengan link Google Drive / YouTube video demo kelompokmu)*
+https://drive.google.com/drive/folders/1SvVxxxRxXYWDlqYa3spcL3xMGwYTW8hV?usp=sharing
