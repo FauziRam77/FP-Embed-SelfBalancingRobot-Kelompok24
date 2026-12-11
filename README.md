@@ -142,15 +142,17 @@ Penyetelan parameter dilakukan secara langsung (*real-time*) melalui aplikasi **
 > **Analisis Singkat Grafik:** Sinyal *raw* akselerometer memperlihatkan fluktuasi tajam akibat getaran motor DC, sedangkan keluaran *filtered* menghasilkan kurva sudut yang jauh lebih mulus tanpa *lag* berlebih sehingga dapat diolah oleh kontroler PID untuk menjaga keseimbangan.
 
 ### b. Tabel Pengujian Performa di Lintasan
-*(Lengkapi hasil pengujian aktual di lantai pada tabel berikut)*
 
 | Percobaan ke- | Jarak Tempuh (m) | Waktu Tempuh / Bertahan (detik) | Status (Berhasil / Jatuh) | Catatan |
-| :-: | :-: | :-: | :-: | :--- |
-| 1 | `...` | `...` | `...` | *(misal: berdiri seimbang sebentar lalu jatuh ke depan)* |
-| 2 | `...` | `...` | `...` | *(misal: osilasi mengecil setelah penyesuaian setpoint)* |
-| 3 | `...` | `...` | `...` | `...` |
-| 4 | `...` | `...` | `...` | `...` |
-| 5 | `...` | `...` | `...` | `...` |
+| --- | --- | --- | --- | --- |
+| 1 | 0.15 | 1.2 | Jatuh | Parameter awal (kp=40, ki=300, kd=5.00, bal=-9.68); titik nol belum pas dan daya rem kurang kuat sehingga langsung jatuh ke depan. |
+| 2 | 0.25 | 2.1 | Jatuh | Penyesuaian bal=-2.85 dan frekuensi PWM 500 Hz menambah torsi awal, namun robot masih berosilasi maju-mundur dan jatuh. |
+| 3 | 0.30 | 3.4 | Jatuh | Penerapan Kalman Filter dan tuning awal (kp=36, ki=120, kd=1.15, vmin=0.18); osilasi mengecil tetapi masih jatuh perlahan karena kdrift=0. |
+| 4 | 0.40 | 5.8 | Jatuh | Penguatan rem sudut dan roda (kd=1.45, kv=0.18, dead=0.08); respons kemiringan tipis lebih rapat, namun masih mengalami drift perlahan. |
+| 5 | 0.45 | 8.5 | Jatuh | Tuning terbaik (bal=-2.86, kp=36, ki=120, kd=1.45, kv=0.18, kdrift=0.045, vmin=0.18, vmax=1.00, ilim=90, boost=0.60, dead=0.08, pwmfreq=500); bertahan jauh lebih lama dan lebih baik dari sebelumnya, namun masih jatuh setelah beberapa detik akibat akumulasi laju roda tanpa encoder.
+
+ |
+
 
 ---
 
