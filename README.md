@@ -61,6 +61,10 @@ Untuk mengatasi ketidakseimbangan tersebut, dibutuhkan sistem tertanam (*embedde
 ### b. Skematik Rangkaian, Power Management & Tabel Pinout
 ![Skematik Rangkaian](assets/skematik%20robot.jpeg)
 
+### c. Gambar Robot 
+![Gambar Robot](assets/gambar%20robot.jpeg)
+
+
 #### Skema Power Management (Pemisahan Daya Logika dan Daya Motor)
 Untuk mencegah *reset* (*brownout*) pada ESP32 akibat lonjakan arus sesaat ketika kedua motor DC berubah arah dengan cepat, jalur daya dipisahkan setelah sakelar utama (`SW1`):
 * **Jalur Daya Motor (Arus Tinggi):** Baterai Li-Ion 18650 2S (`7,4V – 8,4V`) melewati sakelar langsung menuju terminal `12V` dan `GND` pada driver motor **L298N**, dilengkapi kapasitor elektrolit paralel (`C2`) untuk meredam *ripple* dan *voltage drop*.
