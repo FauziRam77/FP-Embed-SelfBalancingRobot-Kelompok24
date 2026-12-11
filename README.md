@@ -161,10 +161,10 @@ Penyetelan parameter dilakukan secara langsung (*real-time*) melalui aplikasi **
 | No | Kendala Teknis | Penyebab | Solusi yang Diterapkan |
 | :-: | :--- | :--- | :--- |
 | 1 | **Kecepatan motor tidak berubah saat parameter diturunkan** | Sinyal PWM pada jalur `ENA`/`ENB` driver motor L298N bermasalah sehingga motor terus mendapat tegangan penuh. | Memperbaiki koneksi pin `ENA`/`ENB` pada driver motor L298N dan memverifikasi kecepatan bertahap menggunakan `test/motor_pwm_test.ino`. |
-| 2 | **Koneksi daya tidak stabil & risiko korsleting / *brownout*** | Sambungan solder (*cold solder joint*) pada jalur `OUT+` LM2596 ke `VIN` ESP32 kurang melekat serta kaki kapasitor terbuka dekat jalur daya. | Menyolder ulang jalur `LM2596`–`VIN`, mengisolasi kaki komponen, memisahkan jalur daya logika (`LM2596`) dan motor (`L298N`), serta memasang kapasitor *decoupling* (`C1` & `C2`). |
+| 2 | **Koneksi daya tidak stabil & risiko korsleting / *brownout*** | Sambungan solder (*cold solder joint*) pada jalur `OUT+` LM2596 ke `VIN` ESP32 kurang melekat serta kaki kapasitor terbuka dekat jalur daya. | Memperbaiki jalur `LM2596`–`VIN`, mengisolasi kaki komponen, memisahkan jalur daya logika (`LM2596`) dan motor (`L298N`), serta memasang kapasitor *decoupling* (`C1` & `C2`). |
 | 3 | ***Deadzone* & *Backlash* Motor Gearbox Kuning (TT)** | Celah gigi plastik (*backlash*) dan hambatan awal motor TT menimbulkan jeda respons saat berpindah arah dan getaran kasar di titik tegak. | Mengatur parameter `dead`, `vmin`, `vmax`, dan `acc` secara iteratif melalui BLE agar transisi gerak lebih halus. |
 | 4 | **Titik Berat (*Center of Gravity*) Rendah & Bobot Tidak Simetris** | Rangka sasis relatif pendek dengan baterai berada di bagian bawah dan modul L298N agak ke tepi, sehingga laju jatuh robot lebih cepat dan titik nol bergeser dari `0°`. | Melakukan kalibrasi sudut *setpoint* (`balAngle`) menyesuaikan pusat massa aktual serta melakukan *fine-tuning* `kp`, `kd`, dan `kv`. |
-| 5 | **Getaran Mekanis pada IMU & Selip Roda di Lantai** | Getaran dari motor merambat melalui *standoff* ke sensor MPU6050 di dek atas, sementara ban karet mudah selip pada lantai keramik licin. | Menerapkan *Complementary Filter* untuk meredam *noise* sudut serta melakukan pengujian di permukaan datar yang lebih kesat. |
+
 
 ---
 
